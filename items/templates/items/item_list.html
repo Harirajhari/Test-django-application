@@ -1,0 +1,45 @@
+{% extends "items/base.html" %}
+{% block title %}All Items{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="page-header">
+    <h2>All Items <span class="badge">{{ items|length }}</span></h2>
+    <a href="{% url 'item-create' %}" class="btn btn-primary">+ New Item</a>
+  </div>
+
+  {% if items %}
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ item.id }}</td>
+        <td><strong>{{ item.name }}</strong></td>
+        <td>{{ item.description|default:"—" }}</td>
+        <td>
+          <div class="actions">
+            <a href="{% url 'item-detail' item.pk %}" class="btn btn-secondary">View</a>
+            <a href="{% url 'item-update' item.pk %}" class="btn btn-primary">Edit</a>
+            <a href="{% url 'item-delete' item.pk %}" class="btn btn-danger">Delete</a>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty">
+    <p style="font-size:2rem">📭</p>
+    <p>No items yet. <a href="{% url 'item-create' %}">Create the first one!</a></p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

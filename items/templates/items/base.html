@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}Items App{% endblock %}</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; color: #333; min-height: 100vh; }
+    header { background: #2563eb; color: white; padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+    header h1 { font-size: 1.4rem; letter-spacing: .5px; }
+    header a { color: #bfdbfe; text-decoration: none; font-size: .9rem; }
+    header a:hover { color: white; }
+    .container { max-width: 860px; margin: 2rem auto; padding: 0 1rem; }
+    .card { background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); padding: 1.5rem; margin-bottom: 1.5rem; }
+    .btn { display: inline-block; padding: .5rem 1.1rem; border-radius: 6px; font-size: .9rem; cursor: pointer; border: none; text-decoration: none; }
+    .btn-primary { background: #2563eb; color: white; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-danger { background: #ef4444; color: white; }
+    .btn-danger:hover { background: #dc2626; }
+    .btn-secondary { background: #e5e7eb; color: #374151; }
+    .btn-secondary:hover { background: #d1d5db; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; padding: .75rem 1rem; background: #f9fafb; font-size: .8rem; text-transform: uppercase; letter-spacing: .5px; color: #6b7280; border-bottom: 1px solid #e5e7eb; }
+    td { padding: .85rem 1rem; border-bottom: 1px solid #f3f4f6; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f9fafb; }
+    .actions { display: flex; gap: .5rem; }
+    form { display: flex; flex-direction: column; gap: 1rem; }
+    label { font-size: .85rem; font-weight: 600; color: #374151; margin-bottom: .25rem; display: block; }
+    input[type=text], textarea { width: 100%; padding: .6rem .85rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: .95rem; font-family: inherit; outline: none; transition: border .2s; }
+    input[type=text]:focus, textarea:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+    textarea { resize: vertical; min-height: 100px; }
+    .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+    .page-header h2 { font-size: 1.2rem; }
+    .empty { text-align: center; padding: 3rem; color: #9ca3af; }
+    .badge { background: #dbeafe; color: #1d4ed8; padding: .2rem .6rem; border-radius: 99px; font-size: .75rem; font-weight: 600; }
+    .msg { padding: .75rem 1rem; border-radius: 6px; margin-bottom: 1rem; font-size: .9rem; }
+    .msg-success { background: #d1fae5; color: #065f46; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📦 Items Manager</h1>
+    <a href="{% url 'item-list' %}">← All Items</a>
+  </header>
+  <div class="container">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="msg msg-success">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

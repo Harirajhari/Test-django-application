@@ -1,0 +1,15 @@
+{% extends "items/base.html" %}
+{% block title %}Delete {{ item.name }}{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:480px; margin:0 auto; text-align:center;">
+  <p style="font-size:2.5rem;">🗑️</p>
+  <h2 style="margin:.75rem 0 .5rem;">Delete "{{ item.name }}"?</h2>
+  <p style="color:#6b7280; margin-bottom:1.5rem;">This action cannot be undone.</p>
+  <form method="post" style="display:inline-flex; gap:.75rem; justify-content:center;">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="{% url 'item-list' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

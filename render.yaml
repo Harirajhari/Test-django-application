@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: django-items-app
+    runtime: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn backend.wsgi:application"
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true        # Render auto-generates a secure key
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"     # Render sets the hostname
+      - key: PYTHON_VERSION
+        value: "3.11.0"
